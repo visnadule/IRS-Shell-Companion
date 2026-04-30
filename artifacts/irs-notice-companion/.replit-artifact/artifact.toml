@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "IRS Notice Companion"
+version = "1.0.0"
+id = "artifacts/irs-notice-companion"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25444
+
+[services.development]
+run = "pnpm --filter @workspace/irs-notice-companion run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/irs-notice-companion", "run", "build" ]
+publicDir = "artifacts/irs-notice-companion/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25444"
+BASE_PATH = "/"
